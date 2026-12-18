@@ -70,6 +70,10 @@ try
     List<int> scores = ParseScores(lines);
     int skipped = lines.Length - scores.Count;
     List<string> report = BuildReport(scores, skipped);
+    string backupPath = Path.Combine(dataDirectory, "scores-backup.txt");
+    CopyInputFile(inputPath, backupPath);
+    Console.WriteLine($"Резервная копия создана: {Path.GetFullPath(backupPath)}");
+
 
     File.WriteAllLines(reportPath, report, Encoding.UTF8);
 
@@ -152,4 +156,9 @@ List<string> BuildReport(List<int> scores, int skipped)
     }
 
     return report;
+}
+
+void CopyInputFile(string sourcePath, string backupPath)
+{
+    File.Copy(sourcePath, backupPath, true);
 }
